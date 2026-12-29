@@ -15,34 +15,31 @@ function escapeHtml(str) {
 }
 
 function renderWorks(filter = 'all') {
-  const grid = document.getElementById('works-grid');
-  if (!grid) return;
+  const list = document.getElementById('works-list');
+  if (!list) return;
   const items =
     filter === 'all' ? PUBLIC_WORKS : PUBLIC_WORKS.filter((item) => item.category === filter);
 
-  grid.innerHTML = items
+  list.innerHTML = items
     .map(
       (item) => `
-      <article class="work-card ${item.featured ? 'work-card--featured' : ''}">
-        <div>
-          <div class="work-card__top">
-            <span class="work-card__cat">${escapeHtml(item.categoryLabel)}</span>
-            <span class="work-card__badge">${escapeHtml(item.badge)}</span>
-          </div>
+      <article class="work-row">
+        <div class="work-row__meta">
+          <span class="work-row__cat">${escapeHtml(item.categoryLabel)}</span>
+          <span class="work-row__domain">${escapeHtml(item.domain)}</span>
+        </div>
+        <div class="work-row__main">
           <h3>${escapeHtml(item.title)}</h3>
           <p>${escapeHtml(item.description)}</p>
-          <ul class="work-card__highlights">
-            ${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
-          </ul>
+          <p class="work-row__note">${escapeHtml(item.note)}</p>
         </div>
-        <div class="work-card__foot">
-          <span class="work-card__domain">${escapeHtml(item.domain)}</span>
+        <div class="work-row__action">
           <a
-            class="work-card__link"
+            class="text-link"
             href="${escapeHtml(item.url)}"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="${escapeHtml(item.cta)}（另開新視窗）"
+            aria-label="${escapeHtml(item.title)}：${escapeHtml(item.cta)}（另開新視窗）"
           >
             <span>${escapeHtml(item.cta)}</span>
             <span aria-hidden="true">↗</span>
@@ -59,9 +56,12 @@ function renderSubPortals() {
   if (!container) return;
   container.innerHTML = SUB_PORTALS.map(
     (s) => `
-    <a class="subportal-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">
-      <strong>${escapeHtml(s.title)} ↗</strong>
-      <span>${escapeHtml(s.desc)}</span>
+    <a class="subportal-item" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">
+      <div>
+        <div class="subportal-item__name">${escapeHtml(s.title)}</div>
+        <div class="subportal-item__desc">${escapeHtml(s.desc)}</div>
+      </div>
+      <span class="subportal-item__arrow" aria-hidden="true">↗</span>
     </a>
   `
   ).join('');
@@ -72,8 +72,9 @@ function renderRoadmap() {
   if (!container) return;
   container.innerHTML = FORMATION_ROADMAP.map(
     (step) => `
-    <article class="roadmap-step roadmap-step--${escapeHtml(step.status)}">
-      <span class="roadmap-step__tag">${escapeHtml(step.stage)}</span>
+    <article class="timeline-step timeline-step--${escapeHtml(step.status)}">
+      <span class="timeline-step__dot" aria-hidden="true"></span>
+      <div class="timeline-step__phase">${escapeHtml(step.phase)}</div>
       <h3>${escapeHtml(step.title)}</h3>
       <p>${escapeHtml(step.detail)}</p>
     </article>
@@ -117,8 +118,7 @@ function setupMobileMenu() {
   };
 
   toggle.addEventListener('click', () => {
-    const isOpen = nav.classList.contains('is-open');
-    setOpen(!isOpen);
+    setOpen(!nav.classList.contains('is-open'));
   });
 
   nav.querySelectorAll('a').forEach((link) => {
@@ -133,25 +133,23 @@ function setupInquiryComposer() {
   if (!form || !copyBtn || !statusEl) return;
 
   const buildMessage = () => {
-    const role = document.getElementById('inquiry-role')?.value || '公益合作與志工參與';
-    const name = (document.getElementById('inquiry-name')?.value || '').trim() || '（請填寫您的稱呼）';
-    const org = (document.getElementById('inquiry-org')?.value || '').trim() || '（選填：學校／團體／事務所／個人）';
+    const role = document.getElementById('inquiry-role')?.value || '合作與參與洽詢';
+    const name = (document.getElementById('inquiry-name')?.value || '').trim() || '（請填寫稱呼）';
+    const org = (document.getElementById('inquiry-org')?.value || '').trim() || '（選填）';
     const note =
       (document.getElementById('inquiry-note')?.value || '').trim() ||
-      '您好，希望能與台灣數位法治與AI教育推廣協會專案團隊（籌備中）進一步交流公益合作事宜。';
+      '您好，想進一步了解協會籌備與教材合作事宜。';
 
-    const subject = `【${ASSOCIATION_META.teamName}】${role} — ${name}`;
+    const subject = `【${ASSOCIATION_META.fullName}】${role} — ${name}`;
     const body = [
-      `台灣數位法治與AI教育推廣協會專案團隊（籌備中）您好：`,
+      `${ASSOCIATION_META.teamName} 您好：`,
       '',
-      `參與類型：${role}`,
-      `聯絡人稱呼：${name}`,
+      `洽詢類別：${role}`,
+      `聯絡人：${name}`,
       `所屬單位／身分：${org}`,
       '',
-      `說明與需求：`,
+      `說明：`,
       note,
-      '',
-      '（本信件係由協會官網純本機草稿產生器整理，未經伺服器儲存；本協會目前籌備中，所有公益合作皆不收費亦不涉商業營利。）',
     ].join('\n');
 
     return { subject, body };
@@ -163,7 +161,7 @@ function setupInquiryComposer() {
     const mailto = `mailto:${ASSOCIATION_META.contactEmail}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
-    statusEl.textContent = '已為您開啟預設電子郵件軟體並帶入草稿內容。';
+    statusEl.textContent = '已開啟預設電子郵件軟體並帶入草稿內容。';
     window.location.href = mailto;
   });
 
@@ -172,7 +170,7 @@ function setupInquiryComposer() {
     const fullText = `收件人：${ASSOCIATION_META.contactEmail}\n主旨：${subject}\n\n${body}`;
     try {
       await navigator.clipboard.writeText(fullText);
-      statusEl.textContent = '已複製完整信件草稿（含收件信箱），可直接貼上寄出。';
+      statusEl.textContent = '已複製完整信件內容（含收件信箱）。';
     } catch {
       statusEl.textContent = `請直接寄信至 ${ASSOCIATION_META.contactEmail}。`;
     }

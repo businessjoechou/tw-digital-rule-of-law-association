@@ -1,19 +1,21 @@
-# 台灣數位法治與AI教育推廣協會（籌備中）官方網站
+# 台灣數位法治與AI教育推廣協會（籌備中）
+# Taiwan Digital Rule of Law and AI Education Promotion Association (In Formation)
 
-> 完全非營利（NPO）公民數位法治與 AI 教育推廣倡議。本協會目前尚在依法籌備立案階段，籌備期間所有數位服務與教材完全免費開放、不收費、不販售商業授權，亦不以協會名義對外公開募款或開立捐款抵稅收據。本專案團隊與任何營利公司及商業品牌完全獨立、無任何從屬關係。
+> 官網網址：https://org.choulegal.com/
+> 協會目前尚在依法籌備立案階段，與任何營利公司完全獨立。籌備期間全站數位工具、模擬法庭與專欄免費開放，不收費、不販售授權，亦不以協會名義公開募款或開立抵稅收據。
 
-## 兩大核心使命
-1. 數位法治普及（Digital Rule of Law）：將中華民國現行公開法規轉化為一般民眾看得懂、可查證的自救指南、初步試算工具、文書草稿與互動模擬法庭。
-2. AI 素養與倫理教育（AI Literacy & Governance Education）：協助台灣校園師生、社區長輩與公益團體建立生成式 AI 正確應用能力、防範 AI 詐騙並推廣 AI 倫理治理觀念。
+## 公開工具與教材
+- 台灣法律急救箱：https://choulegal.com/
+- 數位法治與生活法律專欄：https://choulegal.com/blog
+- 模擬法庭（CourtHall）：https://court.choulegal.com/
+- 台灣法律急救箱 iOS App：https://apps.apple.com/tw/app/id6812210187
+- 勞動權益平台：https://labor.choulegal.com/
+- 消費爭議平台：https://consumer.choulegal.com/
+- 租屋權益平台：https://rental.choulegal.com/
+- 民事與財產繼承平台：https://inheritance.choulegal.com/
+- 刑事程序權益平台：https://criminal.choulegal.com/
+- 六大法律權益入口：https://people.choulegal.com/
 
-## 公開非營利（NPO）數位成果
-- 台灣法律急救箱（https://choulegal.com/）：30 份生活法律自救指南、司法院 114 年裁判費試算、六大法域工具、15 款存證信函與聲明異議狀草稿。
-- 模擬法庭 CourtHall（https://court.choulegal.com/）：48 宗刑／民／行台灣模擬案卷、200 條隨身六法、校園教室即時投票模式、公益與組織免費法治教育專區。
-- 數位法治與生活法律專欄 Blog（https://choulegal.com/blog）：28 篇逐條查證全國法規資料庫與司法院公告之深度法普文章。
-- 台灣法律急救箱原生 iOS App（https://apps.apple.com/tw/app/id6812210187）：裝置本機離線查閱與運算，完全免費、籌備期停用內購。
-- 五大生活法治專題子站：勞動權益（https://labor.choulegal.com/）、消費爭議（https://consumer.choulegal.com/）、租屋權益（https://rental.choulegal.com/）、民事與財產繼承（https://inheritance.choulegal.com/）、法律知識頻道（https://learn.choulegal.com/）。
-
-## 法源合規與服務界線
-- 所有法條與裁判書引用皆直接取自法務部「全國法規資料庫」（law.moj.gov.tw）與司法院公開資料（《著作權法》第 9 條公有領域）。
-- 本協會專案團隊不是律師事務所，不提供個案法律意見、訴訟代理或結果保證。
-- 公益合作、法條審閱志工、校園／社福導入與勘誤窗口：businessjoechou@gmail.com
+## 聯絡與聲明
+- 聯絡信箱：businessjoechou@gmail.com
+- 法律界線：非律師事務所，僅提供一般公共法治資訊與教育教材，不取代個案執業律師或法律扶助基金會（412-8518）。

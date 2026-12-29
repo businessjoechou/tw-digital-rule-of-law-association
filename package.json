@@ -1,0 +1,16 @@
+{
+  "name": "tw-digital-rule-of-law-association",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "台灣數位法治與AI教育推廣協會（籌備中）官方網站 — 完全非營利（NPO）公民法治與 AI 素養公益專案",
+  "scripts": {
+    "dev": "vite --port=3100 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --port=4100",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.2.3"
+  }
+}

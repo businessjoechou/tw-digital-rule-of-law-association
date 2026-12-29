@@ -1,0 +1,5 @@
+# robots.txt for 台灣數位法治與AI教育推廣協會（籌備中）官方網站
+# 完全非營利（NPO）公民法治與 AI 教育公益專案
+
+User-agent: *
+Allow: /
